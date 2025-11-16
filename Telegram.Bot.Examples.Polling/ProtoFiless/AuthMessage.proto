@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package Axlebolt.Bolt.Protobuf2;
+import "CommonMessage.proto";
+
+message Handshake 
+{
+  string ticket = 1;
+}
+
+message AuthGoogle 
+{
+  string gameId = 1;
+  string gameVersion = 2;
+  Platform platform = 3;
+  string authCode = 4;
+}
+
+message GoogleAuthRequest
+{
+	AuthGoogle authGoogle = 1;
+	AppVerification appVerification = 2;
+	DeviceInfo deviceInfo = 3;
+}
+
+message GoogleAuthResponse
+{
+	string token = 1;
+}
+
+message AuthToken 
+{
+  string gameId = 1;
+  string gameVersion = 2;
+  Platform platform = 3;
+  string authCode = 4;
+}
+
+message AppVerification 
+{
+string Signature = 1;
+string ApkHash = 2;
+repeated string AllApps = 3;
+bool IsRooted = 4;
+}
+
+message DeviceInfo
+{
+	string deviceId = 1;
+	string deviceModel = 2;
+}
